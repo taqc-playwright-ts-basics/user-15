@@ -33,23 +33,25 @@
  */
 
 // TODO: додай типи параметрів і тип повернення / add parameter types and return type
-export function formatTestName(name, suite) {
+export function formatTestName(name: string, suite: number): string {
   return `[${suite}] ${name}`;
 }
 
 export function sumDurations(durations: number[]): number {
-  // TODO: реалізуй / implement
-  return 0;
+  let sum : number = 0;
+  for (let i = 0; i < durations.length; i++){
+      sum = sum + durations[i]
+   }
+  return sum;
 }
 
 export function withOptionalRetries(name: string, retries?: number): string {
-  // TODO: реалізуй / implement
-  return "";
+  let N = retries === undefined ? 0: retries;
+  return `${name} retries: ${N}`;
 }
 
 export function withDefaultRetries(name: string, retries: number = 1): string {
-  // TODO: реалізуй / implement
-  return "";
+  return `${name} retries: ${retries}`;
 }
 
 export {};
